@@ -32,14 +32,6 @@ docker compose up --build
 
 ### Автоматическая проверка работоспособности
 
-Из корня репозитория (нужны Docker и `curl`):
-
-```bash
-bash scripts/verify.sh
-```
-
-Скрипт собирает образы, поднимает compose, проверяет HTTP 200 на `/health` у всех трёх сервисов и обмен через volume (POST в Python, чтение через Go), затем выполняет `docker compose down`.
-
 Порты по умолчанию: Python `5000`, Go `8080`, Rust `3000`. Переопределение: переменные `PYTHON_PORT`, `GO_PORT`, `RUST_PORT`.
 
 Проверка общего volume:
